@@ -18,7 +18,7 @@ Execute tasks in order. Each checkbox is sized for a single pull request on its 
 
 ## Phase 3: Site Verification, Bundle Optimization, and Link Hygiene
 
-- [ ] Add a post-build verification script in `site/scripts/` that asserts all expected static route entry points (`demos`, `catalog`, `use`, `rights`, `privacy`, `takedown`, `404.html`), `catalog.json`, `prompts/`, and `licenses/` exist in `site/dist`.
+- [x] Add a post-build verification script in `site/scripts/` that asserts all expected static route entry points (`demos`, `catalog`, `use`, `rights`, `privacy`, `takedown`, `404.html`), `catalog.json`, `prompts/`, and `licenses/` exist in `site/dist`.
 - [ ] Configure `site/vite.config.ts` manual chunks or lazy route/demo splitting to eliminate the >500 kB main bundle chunk warning.
 - [ ] Run `npm run audit` (`scripts/audit-links.mjs`) and update `scripts/link-allowlist.txt` or fix any broken external links in catalog entries and docs.
 

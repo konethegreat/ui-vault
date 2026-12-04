@@ -6,7 +6,9 @@
   "scripts": {
     "sync": "node scripts/sync-data.mjs",
     "dev": "npm run sync && vite",
-    "build": "npm run sync && tsc --noEmit && vite build && node scripts/copy-routes.mjs",
+    "build": "npm run sync && tsc --noEmit && vite build && node scripts/copy-routes.mjs && node scripts/verify-dist.mjs",
+    "verify": "node scripts/verify-dist.mjs",
+    "test": "node --test \"scripts/test/*.test.mjs\"",
     "preview": "vite preview"
   },
   "dependencies": {

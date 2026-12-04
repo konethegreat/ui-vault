@@ -64,6 +64,7 @@ forward, scroll restoration, and focus management.
    the site.
 4. `vite build` emits the static site.
 5. `site/scripts/copy-routes.mjs` copies `index.html` into each route folder and to `404.html`.
+6. `site/scripts/verify-dist.mjs` verifies that all route entry points, `404.html`, `catalog.json`, `prompts/`, and `licenses/` exist in `site/dist`.
 
 The generated route folders make deep links return a normal 200 response on GitHub Pages. The
 `404.html` copy keeps unknown paths working as a client-rendered 404.

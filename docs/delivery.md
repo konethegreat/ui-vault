@@ -14,7 +14,7 @@ npm run build
 ```
 
 `npm run check` validates entries, rebuilds the catalog artifacts and rebuilds the Worker data. The
-site build runs `sync`, `tsc --noEmit`, `vite build` and the route copy step.
+site build runs `sync`, `tsc --noEmit`, `vite build`, the route copy step and `verify-dist.mjs`.
 
 Commit generated files when they change:
 

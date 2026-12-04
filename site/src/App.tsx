@@ -2,13 +2,28 @@ import * as React from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HomePage } from "@/pages/HomePage";
-import { DemosPage } from "@/pages/DemosPage";
-import { CatalogPage } from "@/pages/CatalogPage";
-import { UsePage } from "@/pages/UsePage";
-import { RightsPage } from "@/pages/RightsPage";
-import { PrivacyPage } from "@/pages/PrivacyPage";
-import { TakedownPage } from "@/pages/TakedownPage";
-import { NotFoundPage } from "@/pages/NotFoundPage";
+
+const DemosPage = React.lazy(() =>
+  import("@/pages/DemosPage").then((m) => ({ default: m.DemosPage }))
+);
+const CatalogPage = React.lazy(() =>
+  import("@/pages/CatalogPage").then((m) => ({ default: m.CatalogPage }))
+);
+const UsePage = React.lazy(() =>
+  import("@/pages/UsePage").then((m) => ({ default: m.UsePage }))
+);
+const RightsPage = React.lazy(() =>
+  import("@/pages/RightsPage").then((m) => ({ default: m.RightsPage }))
+);
+const PrivacyPage = React.lazy(() =>
+  import("@/pages/PrivacyPage").then((m) => ({ default: m.PrivacyPage }))
+);
+const TakedownPage = React.lazy(() =>
+  import("@/pages/TakedownPage").then((m) => ({ default: m.TakedownPage }))
+);
+const NotFoundPage = React.lazy(() =>
+  import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage }))
+);
 import { RouterProvider, useRouter } from "@/lib/router";
 import { useDocumentMeta } from "@/lib/page-meta";
 
@@ -56,7 +71,15 @@ function Shell() {
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className="outline-none">
-        <CurrentPage />
+        <React.Suspense
+          fallback={
+            <div className="mx-auto max-w-[1200px] px-5 py-20 text-sm text-ink/50 sm:px-8">
+              Loading...
+            </div>
+          }
+        >
+          <CurrentPage />
+        </React.Suspense>
       </main>
 
       <SiteFooter />

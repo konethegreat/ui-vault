@@ -31,3 +31,9 @@ Done when: Upstream source indexes are refreshed to current commits, all existin
 Keep `README.md`, `docs/`, CLI help text, and GitHub Actions workflows accurate, clean up any Law 2 violations (such as em dashes in existing CLI output), and audit workflow action pins.
 
 Done when: Documentation matches all scripts and routes, Law 2 text checks pass on maintained files, and CI workflows are audited.
+
+## Phase 6: Maintenance
+
+Keep `site/` dependencies current, close remaining unit test gaps in `scripts/` and `site/scripts/`, extend `prefers-reduced-motion` and 390px mobile support across the remaining live demos, and keep docs and Law 2 hygiene in sync.
+
+Done when: `site/` dependencies are updated with passing builds, `site/scripts/` (`sync-data.mjs`, `copy-routes.mjs`) and `scripts/audit-links.mjs` have `node --test` coverage, remaining animated demos respect `prefers-reduced-motion`, and docs match all scripts and checks.

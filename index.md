@@ -1,6 +1,6 @@
 # Index
 
-3 sources, 16 references, 9 original patterns, 354 upstream components. Generated 2026-11-17.
+3 sources, 16 references, 9 original patterns, 363 upstream components. Generated 2026-12-07.
 
 Definitions live in [README.md](README.md). Machine-readable data lives in [catalog.json](catalog.json).
 
@@ -8,8 +8,8 @@ Definitions live in [README.md](README.md). Machine-readable data lives in [cata
 
 | Library | Author | License | Components | Install |
 | --- | --- | --- | --- | --- |
-| [Magic UI](sources/magic-ui/entry.md) | Magic UI (magicuidesign) | MIT | [75](sources/magic-ui/components.md) | `npx shadcn@latest add @magicui/<name>` |
-| [React Bits](sources/react-bits/entry.md) | David Haz (React Bits) | MIT + Commons Clause | [218](sources/react-bits/components.md) | `npx shadcn@latest add @react-bits/<Name>-TS-TW` |
+| [Magic UI](sources/magic-ui/entry.md) | Magic UI (magicuidesign) | MIT | [79](sources/magic-ui/components.md) | `npx shadcn@latest add @magicui/<name>` |
+| [React Bits](sources/react-bits/entry.md) | David Haz (React Bits) | MIT + Commons Clause | [223](sources/react-bits/components.md) | `npx shadcn@latest add @react-bits/<Name>-TS-TW` |
 | [shadcn/ui](sources/shadcn-ui/entry.md) | shadcn | MIT | [61](sources/shadcn-ui/components.md) | `npx shadcn@latest add <name>` |
 
 ## References

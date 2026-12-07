@@ -1,12 +1,12 @@
 {
   "name": "ui-vault",
   "license": "MIT for original work, see NOTICE.md",
-  "generated": "2026-11-17",
+  "generated": "2026-12-07",
   "counts": {
     "sources": 3,
     "references": 16,
     "patterns": 9,
-    "upstream_components": 354
+    "upstream_components": 363
   },
   "entries": [
     {
@@ -31,8 +31,8 @@
       "source_url": "https://magicui.design",
       "source_author": "Magic UI (magicuidesign)",
       "upstream_repo": "https://github.com/magicuidesign/magicui",
-      "upstream_commit": "efe76fc5755eca1142dd4f74c1d6f0ace2887e3c",
-      "retrieved": "2026-10-27",
+      "upstream_commit": "2ef6969696aa8ddea19dbaf9a77536285e318694",
+      "retrieved": "2026-12-07",
       "published_source": false,
       "demo": "none",
       "demo_url": "",
@@ -67,8 +67,8 @@
       "source_url": "https://reactbits.dev",
       "source_author": "David Haz (React Bits)",
       "upstream_repo": "https://github.com/DavidHDev/react-bits",
-      "upstream_commit": "e12c22192ac7b4b452c5e2feb9b586d74765d696",
-      "retrieved": "2026-10-27",
+      "upstream_commit": "c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3",
+      "retrieved": "2026-12-07",
       "published_source": false,
       "demo": "none",
       "demo_url": "",
@@ -101,8 +101,8 @@
       "source_url": "https://ui.shadcn.com",
       "source_author": "shadcn",
       "upstream_repo": "https://github.com/shadcn-ui/ui",
-      "upstream_commit": "96da9cc7f1aa10580a3741664e2a77c721206c00",
-      "retrieved": "2026-10-27",
+      "upstream_commit": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
+      "retrieved": "2026-12-07",
       "published_source": false,
       "demo": "none",
       "demo_url": "",
@@ -1047,7 +1047,7 @@
       "rights": "permissive",
       "source_url": "https://magicui.design",
       "repo": "https://github.com/magicuidesign/magicui",
-      "commit": "efe76fc5755eca1142dd4f74c1d6f0ace2887e3c",
+      "commit": "2ef6969696aa8ddea19dbaf9a77536285e318694",
       "install": "npx shadcn@latest add @magicui/<name>",
       "docs": "",
       "categories": {
@@ -1059,43 +1059,48 @@
           "animated-grid-pattern",
           "animated-list",
           "animated-shiny-text",
-          "animated-subscribe-button",
           "animated-theme-toggler",
-          "arc-timeline",
           "aurora-text",
           "avatar-circles",
+          "backlight",
           "bento-grid",
           "blur-fade",
           "border-beam",
-          "box-reveal",
           "client-tweet-card",
           "code-comparison",
           "comic-text",
           "confetti",
           "cool-mode",
+          "dia-text-reveal",
+          "dither",
           "dock",
           "dot-pattern",
+          "dotted-map",
           "file-tree",
           "flickering-grid",
-          "flip-text",
+          "floating-3d-particles",
+          "glare-hover",
           "globe",
           "glyph-matrix",
-          "grid-beams",
           "grid-pattern",
           "hero-video-dialog",
+          "hexagon-pattern",
           "highlighter",
           "hyper-text",
           "icon-cloud",
           "interactive-grid-pattern",
           "interactive-hover-button",
-          "iphone-15-pro",
+          "iphone",
+          "kinetic-text",
           "lens",
+          "light-rays",
           "line-shadow-text",
           "magic-card",
           "marquee",
           "meteors",
           "morphing-text",
           "neon-gradient-card",
+          "noise-texture",
           "number-ticker",
           "orbiting-circles",
           "particles",
@@ -1108,8 +1113,6 @@
           "ripple",
           "ripple-button",
           "safari",
-          "scratch-to-reveal",
-          "script-copy-btn",
           "scroll-based-velocity",
           "scroll-progress",
           "shimmer-button",
@@ -1120,6 +1123,7 @@
           "spinning-text",
           "striped-pattern",
           "terminal",
+          "text-3d-flip",
           "text-animate",
           "text-reveal",
           "tweet-card",
@@ -1159,15 +1163,7 @@
           "category": "ui"
         },
         {
-          "name": "animated-subscribe-button",
-          "category": "ui"
-        },
-        {
           "name": "animated-theme-toggler",
-          "category": "ui"
-        },
-        {
-          "name": "arc-timeline",
           "category": "ui"
         },
         {
@@ -1176,6 +1172,10 @@
         },
         {
           "name": "avatar-circles",
+          "category": "ui"
+        },
+        {
+          "name": "backlight",
           "category": "ui"
         },
         {
@@ -1188,10 +1188,6 @@
         },
         {
           "name": "border-beam",
-          "category": "ui"
-        },
-        {
-          "name": "box-reveal",
           "category": "ui"
         },
         {
@@ -1215,11 +1211,23 @@
           "category": "ui"
         },
         {
+          "name": "dia-text-reveal",
+          "category": "ui"
+        },
+        {
+          "name": "dither",
+          "category": "ui"
+        },
+        {
           "name": "dock",
           "category": "ui"
         },
         {
           "name": "dot-pattern",
+          "category": "ui"
+        },
+        {
+          "name": "dotted-map",
           "category": "ui"
         },
         {
@@ -1231,7 +1239,11 @@
           "category": "ui"
         },
         {
-          "name": "flip-text",
+          "name": "floating-3d-particles",
+          "category": "ui"
+        },
+        {
+          "name": "glare-hover",
           "category": "ui"
         },
         {
@@ -1243,15 +1255,15 @@
           "category": "ui"
         },
         {
-          "name": "grid-beams",
-          "category": "ui"
-        },
-        {
           "name": "grid-pattern",
           "category": "ui"
         },
         {
           "name": "hero-video-dialog",
+          "category": "ui"
+        },
+        {
+          "name": "hexagon-pattern",
           "category": "ui"
         },
         {
@@ -1275,11 +1287,19 @@
           "category": "ui"
         },
         {
-          "name": "iphone-15-pro",
+          "name": "iphone",
+          "category": "ui"
+        },
+        {
+          "name": "kinetic-text",
           "category": "ui"
         },
         {
           "name": "lens",
+          "category": "ui"
+        },
+        {
+          "name": "light-rays",
           "category": "ui"
         },
         {
@@ -1304,6 +1324,10 @@
         },
         {
           "name": "neon-gradient-card",
+          "category": "ui"
+        },
+        {
+          "name": "noise-texture",
           "category": "ui"
         },
         {
@@ -1355,14 +1379,6 @@
           "category": "ui"
         },
         {
-          "name": "scratch-to-reveal",
-          "category": "ui"
-        },
-        {
-          "name": "script-copy-btn",
-          "category": "ui"
-        },
-        {
           "name": "scroll-based-velocity",
           "category": "ui"
         },
@@ -1403,6 +1419,10 @@
           "category": "ui"
         },
         {
+          "name": "text-3d-flip",
+          "category": "ui"
+        },
+        {
           "name": "text-animate",
           "category": "ui"
         },
@@ -1439,7 +1459,7 @@
       "rights": "restricted",
       "source_url": "https://reactbits.dev",
       "repo": "https://github.com/DavidHDev/react-bits",
-      "commit": "e12c22192ac7b4b452c5e2feb9b586d74765d696",
+      "commit": "c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3",
       "install": "npx shadcn@latest add @react-bits/<Name>-TS-TW",
       "docs": "",
       "categories": {
@@ -1467,6 +1487,7 @@
           "Magnet",
           "MetaBalls",
           "MetallicPaint",
+          "NeonLogo",
           "Noise",
           "OrbitImages",
           "PixelSwap",
@@ -1511,6 +1532,8 @@
           "GridDistortion",
           "GridMotion",
           "GridScan",
+          "Heatwave",
+          "HoloMosaic",
           "Hyperspeed",
           "Iridescence",
           "LetterGlitch",
@@ -1519,6 +1542,7 @@
           "LightPillar",
           "LightRays",
           "LightTunnel",
+          "LineSpiral",
           "LineWaves",
           "LiquidChrome",
           "LiquidEther",
@@ -1526,6 +1550,7 @@
           "MagnetLines",
           "MicroSlats",
           "MoltenMetal",
+          "NeonGlyphs",
           "Orb",
           "Particles",
           "PatternWaves",
@@ -1766,6 +1791,10 @@
           "category": "Animations"
         },
         {
+          "name": "NeonLogo",
+          "category": "Animations"
+        },
+        {
           "name": "Noise",
           "category": "Animations"
         },
@@ -1934,6 +1963,14 @@
           "category": "Backgrounds"
         },
         {
+          "name": "Heatwave",
+          "category": "Backgrounds"
+        },
+        {
+          "name": "HoloMosaic",
+          "category": "Backgrounds"
+        },
+        {
           "name": "Hyperspeed",
           "category": "Backgrounds"
         },
@@ -1966,6 +2003,10 @@
           "category": "Backgrounds"
         },
         {
+          "name": "LineSpiral",
+          "category": "Backgrounds"
+        },
+        {
           "name": "LineWaves",
           "category": "Backgrounds"
         },
@@ -1991,6 +2032,10 @@
         },
         {
           "name": "MoltenMetal",
+          "category": "Backgrounds"
+        },
+        {
+          "name": "NeonGlyphs",
           "category": "Backgrounds"
         },
         {
@@ -2554,7 +2599,7 @@
       "rights": "permissive",
       "source_url": "https://ui.shadcn.com",
       "repo": "https://github.com/shadcn-ui/ui",
-      "commit": "96da9cc7f1aa10580a3741664e2a77c721206c00",
+      "commit": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
       "install": "npx shadcn@latest add <name>",
       "docs": "",
       "categories": {

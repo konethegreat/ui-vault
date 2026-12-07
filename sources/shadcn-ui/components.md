@@ -1,6 +1,6 @@
 # shadcn/ui component index
 
-61 components, pinned to commit [`96da9cc`](https://github.com/shadcn-ui/ui/tree/96da9cc7f1aa10580a3741664e2a77c721206c00). License: MIT.
+61 components, pinned to commit [`e4734c7`](https://github.com/shadcn-ui/ui/tree/e4734c7c1a09272e5fad0713cee2b35979eedad4). License: MIT.
 
 Install one:
 

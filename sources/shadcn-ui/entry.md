@@ -8,11 +8,11 @@ stack: react, tailwind, typescript
 tags: primitives, copy-in, registry, accessibility
 source_url: https://ui.shadcn.com
 source_author: shadcn
-retrieved: 2026-10-27
+retrieved: 2026-12-07
 license: MIT
 rights: permissive
 upstream_repo: https://github.com/shadcn-ui/ui
-upstream_commit: 96da9cc7f1aa10580a3741664e2a77c721206c00
+upstream_commit: e4734c7c1a09272e5fad0713cee2b35979eedad4
 published_source: false
 ---
 

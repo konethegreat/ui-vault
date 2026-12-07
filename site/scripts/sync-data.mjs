@@ -1,53 +1,25 @@
 import { copyFile, mkdir, readFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = join(here, "..", "..");
-const site = join(here, "..");
+export const DEFAULT_ROOT_DIR = join(here, "..", "..");
+export const DEFAULT_SITE_DIR = join(here, "..");
 
-await mkdir(join(site, "public"), { recursive: true });
-await copyFile(join(root, "catalog.json"), join(site, "public", "catalog.json"));
-
-// Prompts are served from the site so the copy buttons work without the API.
-const catalog = JSON.parse(await readFile(join(root, "catalog.json"), "utf8"));
-await mkdir(join(site, "public", "prompts"), { recursive: true });
-for (const entry of catalog.entries) {
-  await copyFile(join(root, entry.prompt), join(site, "public", "prompts", `${entry.id}.md`));
-}
-
-// The built site bundles third-party code, so it must also serve their notices.
-await mkdir(join(site, "public", "licenses"), { recursive: true });
-await copyFile(join(root, "references", "magic-ui-LICENSE.md"), join(site, "public", "licenses", "magic-ui.txt"));
-await copyFile(
-  join(root, "references", "liquid-sculpture-hero", "LICENSE.md"),
-  join(site, "public", "licenses", "liquid-sculpture.txt")
-);
-await copyFile(
-  join(root, "references", "mascot-portfolio-hero", "LICENSE.md"),
-  join(site, "public", "licenses", "mascot-portfolio.txt")
-);
-await copyFile(
-  join(root, "references", "glass-folder-cards", "LICENSE.md"),
-  join(site, "public", "licenses", "glass-folder-cards.txt")
-);
-await copyFile(
-  join(root, "references", "fonts-LICENSE.txt"),
-  join(site, "public", "licenses", "fonts.txt")
-);
-await copyFile(
-  join(root, "references", "portal-carousel", "LICENSE.md"),
-  join(site, "public", "licenses", "portal-carousel.txt")
-);
-await copyFile(
-  join(root, "references", "animated-hero", "LICENSE.md"),
-  join(site, "public", "licenses", "animated-hero.txt")
-);
-await copyFile(join(root, "references", "gsap-LICENSE.txt"), join(site, "public", "licenses", "gsap.txt"));
+export const LICENSE_FILES = [
+  ["references/magic-ui-LICENSE.md", "magic-ui.txt"],
+  ["references/liquid-sculpture-hero/LICENSE.md", "liquid-sculpture.txt"],
+  ["references/mascot-portfolio-hero/LICENSE.md", "mascot-portfolio.txt"],
+  ["references/glass-folder-cards/LICENSE.md", "glass-folder-cards.txt"],
+  ["references/fonts-LICENSE.txt", "fonts.txt"],
+  ["references/portal-carousel/LICENSE.md", "portal-carousel.txt"],
+  ["references/animated-hero/LICENSE.md", "animated-hero.txt"],
+  ["references/gsap-LICENSE.txt", "gsap.txt"],
+];
 
 // The reference entries hold the published source. The site imports a byte-for-byte
 // copy so the files resolve React from this package instead of the repository root.
-const vendor = [
+export const VENDOR_FILES = [
   ["references/liquid-sculpture-hero/SculptureHero.tsx", "SculptureHero.tsx"],
   ["references/mascot-portfolio-hero/MascotPortfolioHero.tsx", "MascotPortfolioHero.tsx"],
   ["references/glass-folder-cards/GlassFolderCards.tsx", "GlassFolderCards.tsx"],
@@ -77,11 +49,53 @@ const vendor = [
   ["library/interactive-robot-card/interactive-robot-card.css", "interactive-robot-card.css"],
 ];
 
-await mkdir(join(site, "src", "vendor"), { recursive: true });
-for (const [from, name] of vendor) {
-  await copyFile(join(root, from), join(site, "src", "vendor", name));
+/**
+ * Syncs catalog.json, entry prompts, license notices, and vendor sources into the site directory.
+ * @param {{ rootDir?: string, siteDir?: string }} [options]
+ * @returns {Promise<{ entryCount: number, vendorCount: number, licenseCount: number }>}
+ */
+export async function syncData({ rootDir = DEFAULT_ROOT_DIR, siteDir = DEFAULT_SITE_DIR } = {}) {
+  const root = resolve(rootDir);
+  const site = resolve(siteDir);
+
+  await mkdir(join(site, "public"), { recursive: true });
+  await copyFile(join(root, "catalog.json"), join(site, "public", "catalog.json"));
+
+  // Prompts are served from the site so the copy buttons work without the API.
+  const catalog = JSON.parse(await readFile(join(root, "catalog.json"), "utf8"));
+  await mkdir(join(site, "public", "prompts"), { recursive: true });
+  for (const entry of catalog.entries) {
+    await copyFile(join(root, entry.prompt), join(site, "public", "prompts", `${entry.id}.md`));
+  }
+
+  // The built site bundles third-party code, so it must also serve their notices.
+  await mkdir(join(site, "public", "licenses"), { recursive: true });
+  for (const [from, name] of LICENSE_FILES) {
+    await copyFile(join(root, from), join(site, "public", "licenses", name));
+  }
+
+  await mkdir(join(site, "src", "vendor"), { recursive: true });
+  for (const [from, name] of VENDOR_FILES) {
+    await copyFile(join(root, from), join(site, "src", "vendor", name));
+  }
+
+  return {
+    entryCount: catalog.entries.length,
+    vendorCount: VENDOR_FILES.length,
+    licenseCount: LICENSE_FILES.length,
+  };
 }
 
-console.log(
-  `Synced catalog, ${catalog.entries.length} prompts, ${vendor.length} component sources and 7 license notices into the site`
-);
+async function main() {
+  const rootDir = process.argv[2] ? resolve(process.argv[2]) : DEFAULT_ROOT_DIR;
+  const siteDir = process.argv[3] ? resolve(process.argv[3]) : DEFAULT_SITE_DIR;
+  const result = await syncData({ rootDir, siteDir });
+  console.log(
+    `Synced catalog, ${result.entryCount} prompts, ${result.vendorCount} component sources and ${result.licenseCount} license notices into the site`
+  );
+}
+
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  await main();
+}

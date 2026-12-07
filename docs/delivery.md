@@ -46,8 +46,8 @@ date. The working tree is never modified. CI runs it after the generated files c
 
 ## What deploys where
 
-- Push to `main` with changes under `site/`, `catalog.json`, `references/`, `library/`, `scripts/`,
-  `worker/src/data.json` or the deploy workflow triggers GitHub Pages.
+- Push to `main` with changes under `site/`, `catalog.json`, `references/`, `library/`, `sources/`,
+  `scripts/`, `package.json`, `worker/src/data.json` or the deploy workflow triggers GitHub Pages.
 - Pages publishes `site/dist` through Actions. No manual upload.
 - The Cloudflare Worker deploys separately:
 

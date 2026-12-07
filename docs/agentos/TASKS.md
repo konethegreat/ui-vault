@@ -32,4 +32,4 @@ Execute tasks in order. Each checkbox is sized for a single pull request on its 
 
 - [x] Replace the em dash in `bin/ui-vault.mjs` (`USAGE`) with a hyphen or colon and verify CLI help output and tests pass.
 - [x] Audit `README.md`, `docs/delivery.md`, `docs/site-architecture.md`, and `docs/site-policies.md` against actual scripts, routes, and demo counts (18 live demos).
-- [ ] Audit `.github/workflows/check.yml` and `.github/workflows/deploy.yml` action versions, permissions, and trigger paths.
+- [x] Audit `.github/workflows/check.yml` and `.github/workflows/deploy.yml` action versions, permissions, and trigger paths.

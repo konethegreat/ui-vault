@@ -1,5 +1,5 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -42,12 +42,12 @@ function walk(dir) {
   return files;
 }
 
-function trimUrl(url) {
+export function trimUrl(url) {
   return url.replace(/[.,;:!?]+$/, "").replace(/[*_`]+$/g, "");
 }
 
-function collectFromCatalog(urls) {
-  const catalog = JSON.parse(readFileSync(CATALOG, "utf8"));
+export function collectFromCatalog(urls, catalogPath = CATALOG) {
+  const catalog = JSON.parse(readFileSync(catalogPath, "utf8"));
   for (const entry of catalog.entries || []) {
     for (const key of ["source_url", "license_url", "demo_url", "prompt_url"]) {
       if (entry[key]) urls.add(trimUrl(entry[key]));
@@ -60,9 +60,14 @@ function collectFromCatalog(urls) {
   }
 }
 
-function collectFromFiles(urls) {
-  const files = TEXT_FILES.map((name) => join(ROOT, name));
-  files.push(...walk(SOURCE_DIR));
+export function collectFromFiles(
+  urls,
+  { rootDir = ROOT, textFiles = TEXT_FILES, sourceDir = SOURCE_DIR } = {}
+) {
+  const files = textFiles.map((name) => join(rootDir, name));
+  if (existsSync(sourceDir)) {
+    files.push(...walk(sourceDir));
+  }
   const pattern = /https?:\/\/[^\s"'`)\]<>]+/g;
   for (const file of files) {
     let text;
@@ -77,7 +82,7 @@ function collectFromFiles(urls) {
   }
 }
 
-function shouldSkip(url) {
+export function shouldSkip(url) {
   if (SKIP_PREFIXES.some((prefix) => url.startsWith(prefix))) return true;
   try {
     return SKIP_HOSTS.has(new URL(url).hostname);
@@ -86,11 +91,11 @@ function shouldSkip(url) {
   }
 }
 
-function readAllowlist() {
+export function readAllowlist(allowlistPath = ALLOWLIST) {
   const allowed = new Map();
   let text = "";
   try {
-    text = readFileSync(ALLOWLIST, "utf8");
+    text = readFileSync(allowlistPath, "utf8");
   } catch {
     return allowed;
   }
@@ -103,8 +108,8 @@ function readAllowlist() {
   return allowed;
 }
 
-async function request(url, method) {
-  return fetch(url, {
+async function request(url, method, fetchImpl = fetch) {
+  return fetchImpl(url, {
     method,
     redirect: "follow",
     signal: AbortSignal.timeout(TIMEOUT_MS),
@@ -115,19 +120,19 @@ async function request(url, method) {
   });
 }
 
-function classify(status) {
+export function classify(status) {
   if (status >= 200 && status < 300) return "ok";
   if (status >= 300 && status < 400) return "redirect";
   if (status === 404 || status === 410) return "broken";
   return "inconclusive";
 }
 
-async function check(url) {
+export async function check(url, fetchImpl = fetch) {
   let status;
   try {
-    let res = await request(url, "HEAD");
+    let res = await request(url, "HEAD", fetchImpl);
     if ([403, 405, 429, 501].includes(res.status)) {
-      res = await request(url, "GET");
+      res = await request(url, "GET", fetchImpl);
     }
     status = res.status;
   } catch (error) {
@@ -136,13 +141,13 @@ async function check(url) {
   return { url, status, verdict: classify(status) };
 }
 
-async function run(urls) {
+export async function run(urls, checkFn = check) {
   const queue = [...urls];
   const results = [];
   async function worker() {
     while (queue.length) {
       const url = queue.shift();
-      results.push(await check(url));
+      results.push(await checkFn(url));
     }
   }
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
@@ -167,16 +172,7 @@ function printTable(results) {
   for (const row of rows) console.log(line(row));
 }
 
-async function main() {
-  const urls = new Set();
-  collectFromCatalog(urls);
-  collectFromFiles(urls);
-
-  const allowlist = readAllowlist();
-  const targets = [...urls].filter((url) => url.startsWith("http") && !shouldSkip(url));
-  console.log(`Checking ${targets.length} unique URLs with concurrency ${CONCURRENCY}...\n`);
-
-  const results = await run(targets);
+export function applyAllowlist(results, allowlist) {
   for (const result of results) {
     const reason = allowlist.get(result.url);
     if (reason && result.verdict === "broken") {
@@ -184,29 +180,71 @@ async function main() {
       result.note = reason;
     }
   }
+  return results;
+}
 
-  printTable(results);
-
+export function summarizeResults(results) {
   const counts = results.reduce((acc, result) => {
     const key = result.allowlisted ? "allowed" : result.verdict;
     acc[key] = (acc[key] || 0) + 1;
     return acc;
   }, {});
-  console.log(
-    `\nSummary: ${Object.entries(counts)
-      .map(([key, value]) => `${value} ${key}`)
-      .join(", ")}`
-  );
-
   const failed = results.filter((result) => result.verdict === "broken" && !result.allowlisted);
-  if (failed.length) {
-    console.error(`\n${failed.length} broken link${failed.length === 1 ? "" : "s"} need fixing:`);
-    for (const result of failed) console.error(`  ${result.status} ${result.url}`);
-    process.exitCode = 1;
+  return { counts, failed };
+}
+
+export async function auditLinks({
+  rootDir = ROOT,
+  catalogPath = join(rootDir, "catalog.json"),
+  allowlistPath = join(rootDir, "scripts", "link-allowlist.txt"),
+  textFiles = TEXT_FILES,
+  sourceDir = join(rootDir, "site", "src"),
+  fetchImpl = fetch,
+  quiet = false,
+} = {}) {
+  const urls = new Set();
+  collectFromCatalog(urls, catalogPath);
+  collectFromFiles(urls, { rootDir, textFiles, sourceDir });
+
+  const allowlist = readAllowlist(allowlistPath);
+  const targets = [...urls].filter((url) => url.startsWith("http") && !shouldSkip(url));
+  if (!quiet) {
+    console.log(`Checking ${targets.length} unique URLs with concurrency ${CONCURRENCY}...\n`);
+  }
+
+  const results = await run(targets, (url) => check(url, fetchImpl));
+  applyAllowlist(results, allowlist);
+  if (!quiet) {
+    printTable(results);
+  }
+
+  const { counts, failed } = summarizeResults(results);
+  if (!quiet) {
+    console.log(
+      `\nSummary: ${Object.entries(counts)
+        .map(([key, value]) => `${value} ${key}`)
+        .join(", ")}`
+    );
+    if (failed.length) {
+      console.error(`\n${failed.length} broken link${failed.length === 1 ? "" : "s"} need fixing:`);
+      for (const result of failed) console.error(`  ${result.status} ${result.url}`);
+    }
+  }
+
+  return { targets, results, counts, failed, exitCode: failed.length ? 1 : 0 };
+}
+
+async function main() {
+  const { exitCode } = await auditLinks();
+  if (exitCode) {
+    process.exitCode = exitCode;
   }
 }
 
-main().catch((error) => {
-  console.error(`audit failed: ${error.message}`);
-  process.exitCode = 1;
-});
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  main().catch((error) => {
+    console.error(`audit failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

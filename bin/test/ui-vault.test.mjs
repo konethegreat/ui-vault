@@ -186,6 +186,7 @@ test("search matches across fields and supports --json", async () => {
 test("show prints entry metadata, supports --json, and errors on missing or unknown id", async () => {
   const textResult = await runCli(["show", "alpha-card"]);
   assert.equal(textResult.code, 0);
+  assert.doesNotMatch(textResult.stdout, /[\u2013\u2014]/);
   assert.match(textResult.stdout, /alpha-card/);
   assert.match(textResult.stdout, /Alpha Card/);
   assert.match(textResult.stdout, /Tier:\s+pattern/);

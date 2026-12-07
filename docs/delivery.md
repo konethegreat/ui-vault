@@ -12,8 +12,7 @@ cd site
 npm run build
 ```
 
-`npm run check` validates entries, rebuilds the catalog artifacts and rebuilds the Worker data. The
-site build runs `sync`, `tsc --noEmit`, `vite build`, the route copy step and `verify-dist.mjs`.
+`npm run check` validates entries, rebuilds the catalog artifacts and rebuilds the Worker data. `npm test` runs all `node --test` suites across `scripts/test/` (build, determinism and link audit), `worker/test/`, `bin/test/`, and `site/scripts/test/` (`sync-data`, `copy-routes`, `verify-dist`, bundle splitting, and demo reduced-motion/mobile checks). The site build runs on React 19, Vite 7, Tailwind CSS 4, Motion 15 and TypeScript 5.9, executing `sync`, `tsc --noEmit`, `vite build`, the route copy step and `verify-dist.mjs`.
 
 Commit generated files when they change:
 

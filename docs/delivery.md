@@ -6,8 +6,7 @@ Use this checklist for changes that affect the catalog, the site or the Worker.
 
 ```bash
 npm run check
-npm run test:scripts
-npm run test:worker
+npm test
 npm run build
 cd site
 npm run build
@@ -63,7 +62,7 @@ Worker deploy.
 
 1. Create a branch from `main`.
 2. Commit the code, generated artifacts and docs.
-3. Push and open a PR. CI runs `check`, the Worker tests and the site build.
+3. Push and open a PR. CI runs `check`, verifies generated files are committed, checks Worker syntax, runs `npm test` (scripts, Worker, CLI and site tests), and builds the site.
 4. Merge after checks pass.
 5. Confirm the Pages run succeeds.
 6. Verify the live routes, not only the local build.

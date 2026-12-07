@@ -27,7 +27,7 @@ history router, not one long scroll. GitHub Pages serves it; there is no server-
 The route list lives in `site/src/lib/router.tsx` (`ROUTES`). Add a route in three places:
 
 1. `ROUTES` and the page map in `site/src/App.tsx`.
-2. `site/scripts/copy-routes.mjs` so the build writes a static entry point.
+2. `site/scripts/copy-routes.mjs` and `site/scripts/verify-dist.mjs` so the build writes and verifies a static entry point.
 3. `site/src/lib/page-meta.ts` for the title and description.
 
 ## Router behavior

@@ -26,7 +26,7 @@ Execute tasks in order. Each checkbox is sized for a single pull request on its 
 
 - [x] Refresh pinned upstream commits and component indexes in `sources/` (`shadcn-ui`, `magic-ui`, `react-bits`) via `npm run upstream` and `npm run check`.
 - [x] Audit `references/` and `library/` `prompt.md` files to verify every entry names entry-specific pitfalls and follows `AGENTS.md` prompt rules.
-- [ ] Experiment with and add one new original `library/` pattern (with `entry.md`, `prompt.md`, and live demo wrapper in `site/src/demos/`) or improve an existing demo's reduced-motion and mobile (390px) behavior.
+- [x] Experiment with and add one new original `library/` pattern (with `entry.md`, `prompt.md`, and live demo wrapper in `site/src/demos/`) or improve an existing demo's reduced-motion and mobile (390px) behavior.
 
 ## Phase 5: Continuous Review, Cleanup, and Documentation Sync
 

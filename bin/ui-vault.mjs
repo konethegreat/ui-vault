@@ -9,7 +9,7 @@ const PAGES = "https://konethegreat.github.io/ui-vault";
 const RAW = "https://raw.githubusercontent.com/konethegreat/ui-vault/main";
 const REPO_ROOT = fileURLToPath(new URL("../", import.meta.url));
 
-const USAGE = `ui-vault — a provenance-first UI reference index
+const USAGE = `ui-vault - a provenance-first UI reference index
 
 Usage:
   ui-vault list [--tier <tier>] [--type <type>] [--tag <tag>] [--demo <live|link|none>] [--limit <n>] [--json]

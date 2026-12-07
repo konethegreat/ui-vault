@@ -140,8 +140,8 @@ The site imports generated, byte-for-byte copies of the published source from `r
 | Library | License | Components | Consumption |
 | --- | --- | --- | --- |
 | shadcn/ui | MIT | 61 | `npx shadcn@latest add <name>` |
-| Magic UI | MIT | 75, plus 133 examples | `npx shadcn@latest add @magicui/<name>` |
-| React Bits | MIT + Commons Clause | 218 | `npx shadcn@latest add @react-bits/<Name>-TS-TW` |
+| Magic UI | MIT | 79, plus 177 examples | `npx shadcn@latest add @magicui/<name>` |
+| React Bits | MIT + Commons Clause | 223 | `npx shadcn@latest add @react-bits/<Name>-TS-TW` |
 
 React Bits permits use inside apps and products, including commercial ones, but forbids selling or redistributing the components themselves. That is why this repo links to React Bits instead of copying it.
 
@@ -202,14 +202,16 @@ Root, no dependencies:
 ```bash
 npm run validate     # check frontmatter, ids, rights rules, prompts and file references
 npm run build        # regenerate catalog.json, index.md, gallery.html, THIRD_PARTY.md
+npm run build:worker # regenerate worker/src/data.json
 npm run check        # validate, then build the catalog and Worker data
 npm run upstream     # rebuild source component indexes from local upstream data
 npm run audit        # check every external link in the catalog, docs and site
-npm test             # run all root unit tests (scripts, worker and CLI)
+npm test             # run all unit tests (scripts, worker, CLI and site)
 npm run test:scripts # run the build script unit tests
 npm run test:check   # assert npm run check leaves the committed generated files unchanged
 npm run test:worker  # run the MCP and API unit tests
 npm run test:cli     # run the CLI unit tests
+npm run test:site    # run the site script and demo unit tests
 npm run worker:dev   # build data, then run the Worker locally
 npm run worker:deploy # build data, then deploy the Worker
 ```
@@ -222,8 +224,11 @@ Site, React and Vite dependencies:
 ```bash
 cd site
 npm install
+npm run sync       # sync catalog, prompts, licenses and vendor sources into site/
 npm run dev        # sync catalog and sources, then start Vite
-npm run build      # sync, typecheck, build to site/dist
+npm run build      # sync, typecheck, build to site/dist, copy routes and verify
+npm run verify     # verify route entry points, catalog and asset dirs in site/dist
+npm test           # run the site script and demo unit tests
 npm run preview    # serve the production build
 ```
 

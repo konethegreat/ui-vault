@@ -40,4 +40,4 @@ Execute tasks in order. Each checkbox is sized for a single pull request on its 
 - [x] Add `node --test` unit tests in `site/scripts/test/` for `site/scripts/sync-data.mjs` and `site/scripts/copy-routes.mjs` covering catalog, prompt, and license syncing plus route HTML generation.
 - [x] Add `node --test` unit tests in `scripts/test/` for `scripts/audit-links.mjs` covering URL extraction, `scripts/link-allowlist.txt` filtering, and inconclusive HTTP status handling.
 - [ ] Extend `usePrefersReducedMotion` and 390px mobile layout support to remaining animated `site/src/demos/` wrappers (starting with `MarqueeDemo.tsx`, `ShinyTextDemo.tsx`, `PortalCarouselDemo.tsx`, and `SpotlightGlowCardDemo.tsx`) with source-level regression tests in `site/scripts/test/`.
-- [ ] Run `npm run audit` and a repo-wide Law 2 dash check (no em or en dashes), and sync `README.md` and `docs/delivery.md` with any updated test or dependency details.
+- [x] Run `npm run audit` and a repo-wide Law 2 dash check (no em or en dashes), and sync `README.md` and `docs/delivery.md` with any updated test or dependency details.

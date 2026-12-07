@@ -148,15 +148,15 @@ async function cmdShow(id, json) {
   const promptPath = promptPathFor(entry);
   const next = `npx github:konethegreat/ui-vault prompt ${entry.id}`;
   const lines = [
-    `${entry.id} — ${entry.title}`,
+    `${entry.id} - ${entry.title}`,
     `Tier:     ${entry.tier}`,
     `Type:     ${entry.type}`,
     `Rights:   ${entry.rights}`,
-    `Author:   ${entry.source_author || "—"}`,
-    `License:  ${entry.license || "—"}`,
+    `Author:   ${entry.source_author || "-"}`,
+    `License:  ${entry.license || "-"}`,
     `Status:   ${entry.status}`,
     `Summary:  ${entry.summary}`,
-    `Source:   ${entry.source_url || "—"}`,
+    `Source:   ${entry.source_url || "-"}`,
     `Demo:     ${entry.demo}${entry.demo_url ? ` (${entry.demo_url})` : ""}`,
     `Prompt:   ${promptPath || entry.prompt_url}`,
     "",

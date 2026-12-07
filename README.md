@@ -207,11 +207,11 @@ npm run check        # validate, then build the catalog and Worker data
 npm run upstream     # rebuild source component indexes from local upstream data
 npm run audit        # check every external link in the catalog, docs and site
 npm test             # run all unit tests (scripts, worker, CLI and site)
-npm run test:scripts # run the build script unit tests
+npm run test:scripts # run the build, determinism and link audit script unit tests
 npm run test:check   # assert npm run check leaves the committed generated files unchanged
 npm run test:worker  # run the MCP and API unit tests
 npm run test:cli     # run the CLI unit tests
-npm run test:site    # run the site script and demo unit tests
+npm run test:site    # run the site script (sync, copy-routes, verify-dist, bundle, demos) unit tests
 npm run worker:dev   # build data, then run the Worker locally
 npm run worker:deploy # build data, then deploy the Worker
 ```
@@ -219,7 +219,7 @@ npm run worker:deploy # build data, then deploy the Worker
 The `generated` date in the built files changes only when their content changes, so rebuilding on a
 new day with no entry changes leaves the committed files clean. See [docs/delivery.md](docs/delivery.md).
 
-Site, React and Vite dependencies:
+Site, React 19, Vite 7, Tailwind CSS 4, Motion 15 and TypeScript 5.9 dependencies:
 
 ```bash
 cd site

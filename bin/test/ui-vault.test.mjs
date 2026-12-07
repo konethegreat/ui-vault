@@ -121,11 +121,15 @@ after(async () => {
 });
 
 test("help prints usage and base URL", async () => {
-  const result = await runCli(["--help"]);
-  assert.equal(result.code, 0);
-  assert.match(result.stdout, /Usage:/);
-  assert.match(result.stdout, /ui-vault list/);
-  assert.ok(result.stdout.includes(apiBaseUrl));
+  for (const args of [[], ["help"], ["--help"], ["-h"]]) {
+    const result = await runCli(args);
+    assert.equal(result.code, 0);
+    assert.match(result.stdout, /^ui-vault - a provenance-first UI reference index/m);
+    assert.doesNotMatch(result.stdout, /[\u2013\u2014]/);
+    assert.match(result.stdout, /Usage:/);
+    assert.match(result.stdout, /ui-vault list/);
+    assert.ok(result.stdout.includes(apiBaseUrl));
+  }
 });
 
 test("list renders a table, supports filters, and handles empty matches", async () => {

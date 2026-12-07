@@ -1,12 +1,12 @@
 # Third-party attribution
 
-Generated 2026-11-17. This file lists every source and reference. Names and trademarks belong to their owners.
+Generated 2026-12-07. This file lists every source and reference. Names and trademarks belong to their owners.
 
 | Item | Author | License | Rights | Source | Retrieved | Published source |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Magic UI](sources/magic-ui/entry.md) | Magic UI (magicuidesign) | MIT | permissive | [link](https://magicui.design) | 2026-10-27 | no |
-| [React Bits](sources/react-bits/entry.md) | David Haz (React Bits) | MIT + Commons Clause | restricted | [link](https://reactbits.dev) | 2026-10-27 | no |
-| [shadcn/ui](sources/shadcn-ui/entry.md) | shadcn | MIT | permissive | [link](https://ui.shadcn.com) | 2026-10-27 | no |
+| [Magic UI](sources/magic-ui/entry.md) | Magic UI (magicuidesign) | MIT | permissive | [link](https://magicui.design) | 2026-12-07 | no |
+| [React Bits](sources/react-bits/entry.md) | David Haz (React Bits) | MIT + Commons Clause | restricted | [link](https://reactbits.dev) | 2026-12-07 | no |
+| [shadcn/ui](sources/shadcn-ui/entry.md) | shadcn | MIT | permissive | [link](https://ui.shadcn.com) | 2026-12-07 | no |
 | [Animated Hero](references/animated-hero/entry.md) | Tommy Jepsen | [MIT](https://21st.dev/@tommyjepsen/components/animated-hero) | permissive | [link](https://21st.dev/@tommyjepsen/components/animated-hero) | 2026-11-07 | yes |
 | [Animated Rocket Shader Hero](references/animated-rocket-hero/entry.md) | Matthias Hurrle (@atzedent) for the shader; component author not recorded | unknown | private-reference | [link](https://www.shadertoy.com/user/atzedent) | 2026-10-28 | no |
 | [Animated Shiny Text](references/animated-shiny-text/entry.md) | Magic UI (magicuidesign) | [MIT](https://github.com/magicuidesign/magicui/blob/main/LICENSE.md) | permissive | [link](https://magicui.design/docs/components/animated-shiny-text) | 2026-10-28 | yes |

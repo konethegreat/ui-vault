@@ -8,11 +8,11 @@ stack: react, tailwind, typescript
 tags: animated, marketing, motion, shadcn
 source_url: https://magicui.design
 source_author: Magic UI (magicuidesign)
-retrieved: 2026-10-27
+retrieved: 2026-12-07
 license: MIT
 rights: permissive
 upstream_repo: https://github.com/magicuidesign/magicui
-upstream_commit: efe76fc5755eca1142dd4f74c1d6f0ace2887e3c
+upstream_commit: 2ef6969696aa8ddea19dbaf9a77536285e318694
 published_source: false
 ---
 
@@ -35,7 +35,7 @@ Hero backgrounds, text effects, marquees, animated counters and small interactio
 
 # Notes
 
-75 UI components and 133 examples at the pinned commit. The component index in [components.md](components.md) covers the UI registry only. Examples are worth browsing upstream for composition ideas.
+79 UI components and 177 examples at the pinned commit. The component index in [components.md](components.md) covers the UI registry only. Examples are worth browsing upstream for composition ideas.
 
 # Attribution
 

@@ -1,7 +1,7 @@
 {
   "library": "shadcn/ui",
   "repo": "https://github.com/shadcn-ui/ui",
-  "commit": "96da9cc7f1aa10580a3741664e2a77c721206c00",
+  "commit": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
   "source_url": "https://ui.shadcn.com",
   "license": "MIT",
   "install": "npx shadcn@latest add <name>",

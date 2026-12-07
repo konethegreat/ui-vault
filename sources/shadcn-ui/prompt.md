@@ -1,6 +1,6 @@
 # Use shadcn/ui in a project
 
-Source: shadcn/ui, https://ui.shadcn.com, MIT. Pinned upstream commit `96da9cc7f1aa10580a3741664e2a77c721206c00`.
+Source: shadcn/ui, https://ui.shadcn.com, MIT. Pinned upstream commit `e4734c7c1a09272e5fad0713cee2b35979eedad4`.
 Rights: permissive. Install components as source and keep the MIT notice for substantial portions.
 
 ## Goal

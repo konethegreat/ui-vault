@@ -1,6 +1,6 @@
 # Use React Bits in a project
 
-Source: React Bits by David Haz, https://reactbits.dev, MIT plus the Commons Clause. Pinned upstream commit `e12c22192ac7b4b452c5e2feb9b586d74765d696`.
+Source: React Bits by David Haz, https://reactbits.dev, MIT plus the Commons Clause. Pinned upstream commit `c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3`.
 Rights: restricted. **Do not copy or redistribute the components.** Install them from upstream into the target application only.
 
 ## Goal

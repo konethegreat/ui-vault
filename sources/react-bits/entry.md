@@ -8,11 +8,11 @@ stack: react, css, tailwind, typescript
 tags: animated, text-effects, backgrounds, cursors, shadcn
 source_url: https://reactbits.dev
 source_author: David Haz (React Bits)
-retrieved: 2026-10-27
+retrieved: 2026-12-07
 license: MIT + Commons Clause
 rights: restricted
 upstream_repo: https://github.com/DavidHDev/react-bits
-upstream_commit: e12c22192ac7b4b452c5e2feb9b586d74765d696
+upstream_commit: c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3
 published_source: false
 ---
 
@@ -37,7 +37,7 @@ That is why this vault links to React Bits and does not host any of its code. In
 
 # Notes
 
-218 components in five categories at the pinned commit: Animations, Backgrounds, Components, Micro and TextAnimations. See [components.md](components.md).
+223 components in five categories at the pinned commit: Animations, Backgrounds, Components, Micro and TextAnimations. See [components.md](components.md).
 
 # Attribution
 

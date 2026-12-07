@@ -1,6 +1,6 @@
 # Use Magic UI in a project
 
-Source: Magic UI, https://magicui.design, MIT. Pinned upstream commit `efe76fc5755eca1142dd4f74c1d6f0ace2887e3c`.
+Source: Magic UI, https://magicui.design, MIT. Pinned upstream commit `2ef6969696aa8ddea19dbaf9a77536285e318694`.
 Rights: permissive. Install components from upstream and keep the MIT notice.
 
 ## Goal

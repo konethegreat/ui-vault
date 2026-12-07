@@ -23,7 +23,7 @@ Add a centered hero whose headline swaps one word on a spring, with a launch lin
    npm install motion lucide-react
    ```
 
-3. Copy `library/button/Button.tsx` and `Button.tsx`'s CSS, or change the `./Button` import to your own button and map `secondary` and `ghost` to your variants.
+3. Copy `library/button/Button.tsx` and `library/button/button.css`, or change the `./Button` import to your own button and map `secondary` and `ghost` to your variants.
 4. Replace the `titles` array with your words. Keep them short and keep the array stable with `useMemo`.
 5. Replace the headline prefix, the paragraph and the three button labels with your copy.
 6. Point the buttons at real destinations. Use an anchor for the launch article if it navigates.

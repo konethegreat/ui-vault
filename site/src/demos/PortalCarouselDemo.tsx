@@ -1,4 +1,5 @@
 import PortalCarousel, { type PortalCarouselImage } from "@/vendor/PortalCarousel";
+import { usePrefersReducedMotion } from "@/hooks/useReveal";
 import amberFold from "@/assets/portal/amber-fold.webp";
 import emberRipple from "@/assets/portal/ember-ripple.webp";
 import glassPassage from "@/assets/portal/glass-passage.webp";
@@ -34,11 +35,13 @@ const images: PortalCarouselImage[] = [
 ];
 
 export default function PortalCarouselDemo() {
+  const reducedMotion = usePrefersReducedMotion();
+
   return (
     <div className="bg-[#0a0a08] text-paper">
-      <div className="mx-auto max-w-[1000px] px-5 pb-6 pt-12 sm:px-8 sm:pt-16">
+      <div className="mx-auto max-w-[1000px] px-4 pb-5 pt-8 sm:px-8 sm:pb-6 sm:pt-16">
         <p className="label text-amber">Third-party · MPL 2.0</p>
-        <h4 className="mt-3 max-w-xl font-display text-[2rem] leading-[1.05] tracking-tight sm:text-4xl">
+        <h4 className="mt-3 max-w-xl font-display text-[1.75rem] leading-[1.05] tracking-tight sm:text-4xl">
           The next image is the handle.
         </h4>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-paper/55">
@@ -51,10 +54,12 @@ export default function PortalCarouselDemo() {
         images={images}
         label="Next"
         thumbWidth={200}
-        className="h-[min(74svh,660px)]! min-h-[420px]"
+        duration={reducedMotion ? 0.01 : 1.2}
+        followSpeed={reducedMotion ? 1 : 0.14}
+        className="h-[min(62svh,540px)]! min-h-[340px] sm:h-[min(74svh,660px)]! sm:min-h-[420px]"
       />
 
-      <div className="mx-auto max-w-[1000px] px-5 py-8 sm:px-8">
+      <div className="mx-auto max-w-[1000px] px-4 py-6 sm:px-8 sm:py-8">
         <p className="border-t border-white/10 pt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/55">
           Vendored with its license notice · five generated stills · keyboard reachable preview
         </p>

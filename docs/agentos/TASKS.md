@@ -44,7 +44,7 @@ Execute tasks in order. Each checkbox is sized for a single pull request on its 
 
 ## Phase 7: Major Upgrade Readiness, Demo Coverage, and Build Test Hardening
 
-- [ ] Update `site/tsconfig.json` to remove `baseUrl` and convert `paths` entries (`@/*`, `@vault/*`) to relative paths for TypeScript 7 compatibility, verify `npm --prefix site run build`, and evaluate upgrading `typescript` from 5.9.3.
+- [x] Update `site/tsconfig.json` to remove `baseUrl` and convert `paths` entries (`@/*`, `@vault/*`) to relative paths for TypeScript 7 compatibility, verify `npm --prefix site run build`, and evaluate upgrading `typescript` from 5.9.3.
 - [ ] Prototype and benchmark `vite` 8 (`rolldownOptions.output.codeSplitting`) in `site/vite.config.ts` so `three` and `three-core` stay under the 500 kB chunk warning threshold, either completing the upgrade or documenting the blocker in `docs/delivery.md`.
 - [ ] Add direct `node --test` unit tests in `scripts/test/` for `scripts/build-catalog.mjs`, `scripts/build-worker-data.mjs`, and `scripts/build-upstream.mjs` covering output structure, deterministic dates, and upstream index parsing.
 - [ ] Extend `usePrefersReducedMotion` and 390px mobile layout support to the remaining non-WebGL animated `site/src/demos/` wrappers (`AnimatedHeroDemo.tsx`, `ButtonDemo.tsx`, `DepthZoomParallaxDemo.tsx`, `EditorialImageAccordionDemo.tsx`, `GlassFolderCardsDemo.tsx`, `MascotPortfolioDemo.tsx`) with regression tests in `site/scripts/test/demo-reduced-motion-mobile.test.mjs`.

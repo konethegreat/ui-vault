@@ -1,9 +1,11 @@
 import * as React from "react";
 import { Button } from "@/vendor/Button";
+import { usePrefersReducedMotion } from "@/hooks/useReveal";
 
 export default function ButtonDemo() {
   const [loading, setLoading] = React.useState(false);
   const [saved, setSaved] = React.useState(0);
+  const reducedMotion = usePrefersReducedMotion();
 
   function save() {
     setLoading(true);
@@ -14,7 +16,14 @@ export default function ButtonDemo() {
   }
 
   return (
-    <div className="grid gap-8 p-6 sm:p-8 md:grid-cols-2">
+    <div
+      data-reduced-motion={reducedMotion ? "true" : undefined}
+      className={
+        reducedMotion
+          ? "grid grid-cols-1 gap-6 p-4 sm:gap-8 sm:p-8 md:grid-cols-2 [&_.ui-button]:transition-none [&_.ui-button]:active:transform-none [&_.ui-button__spinner]:animate-none [&_.ui-button__spinner]:opacity-60"
+          : "grid grid-cols-1 gap-6 p-4 sm:gap-8 sm:p-8 md:grid-cols-2"
+      }
+    >
       <div className="space-y-5">
         <p className="text-xs font-medium uppercase tracking-[0.16em] text-stone-500">
           Variants

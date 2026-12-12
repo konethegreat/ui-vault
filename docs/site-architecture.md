@@ -5,10 +5,12 @@ history router, not one long scroll. GitHub Pages serves it; there is no server-
 
 ## Stack
 
-- React 19, TypeScript, Vite 7, Tailwind CSS 4.
+- React 19, TypeScript 7, Vite 8, Tailwind CSS 4, Motion 15.
+- `site/vite.config.ts` uses `build.rolldownOptions.output.codeSplitting.groups` to keep `three-core` and `three` under 500 kB.
 - `lucide-react` for icons.
 - Vendored components in `site/src/vendor/`, copied from `references/` and `library/` by
   `site/scripts/sync-data.mjs`. Never edit the generated copies.
+- All 18 live demo wrappers in `site/src/demos/` implement `usePrefersReducedMotion` and 390px mobile layout support, verified by `site/scripts/test/demo-reduced-motion-mobile.test.mjs`.
 - Catalog data is fetched from `catalog.json` at runtime.
 
 ## Routes

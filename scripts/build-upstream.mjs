@@ -1,11 +1,11 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
-const upstreamDir = join(root, "_private", "upstream");
+const DEFAULT_ROOT = fileURLToPath(new URL("..", import.meta.url));
+const DEFAULT_UPSTREAM_DIR = join(DEFAULT_ROOT, "_private", "upstream");
 
-const LIBRARIES = [
+export const LIBRARIES = [
   {
     id: "shadcn-ui",
     library: "shadcn/ui",
@@ -47,7 +47,7 @@ const LIBRARIES = [
   },
 ];
 
-function readList(file) {
+export function readList(file, upstreamDir = DEFAULT_UPSTREAM_DIR) {
   return readFileSync(join(upstreamDir, file), "utf8")
     .replace(/\r\n/g, "\n")
     .split("\n")
@@ -55,60 +55,68 @@ function readList(file) {
     .filter(Boolean);
 }
 
-for (const library of LIBRARIES) {
-  const categories = {};
-  for (const category of library.categories) {
-    categories[category.name] = readList(category.file).sort((a, b) => a.localeCompare(b));
-  }
+export function buildUpstream({
+  root = DEFAULT_ROOT,
+  upstreamDir = join(root, "_private", "upstream"),
+  libraries = LIBRARIES,
+  quiet = false,
+} = {}) {
+  const summary = [];
+  for (const library of libraries) {
+    const categories = {};
+    for (const category of library.categories) {
+      categories[category.name] = readList(category.file, upstreamDir).sort((a, b) => a.localeCompare(b));
+    }
 
-  const total = Object.values(categories).reduce((sum, names) => sum + names.length, 0);
-  const dir = join(root, "sources", library.id);
-  mkdirSync(dir, { recursive: true });
+    const total = Object.values(categories).reduce((sum, names) => sum + names.length, 0);
+    const dir = join(root, "sources", library.id);
+    mkdirSync(dir, { recursive: true });
 
-  writeFileSync(
-    join(dir, "components.json"),
-    JSON.stringify(
-      {
-        library: library.library,
-        repo: library.repo,
-        commit: library.commit,
-        source_url: library.source_url,
-        license: library.license,
-        install: library.install,
-        categories,
-      },
-      null,
-      2
-    ) + "\n"
-  );
+    const payload = {
+      library: library.library,
+      repo: library.repo,
+      commit: library.commit,
+      source_url: library.source_url,
+      license: library.license,
+      install: library.install,
+      categories,
+    };
 
-  const lines = [
-    `# ${library.library} component index`,
-    "",
-    `${total} components, pinned to commit [\`${library.commit.slice(0, 7)}\`](${library.repo}/tree/${library.commit}). License: ${library.license}.`,
-    "",
-    "Install one:",
-    "",
-    "```bash",
-    library.install,
-    "```",
-    "",
-    "| Component | Category | Install | Source |",
-    "| --- | --- | --- | --- |",
-  ];
+    writeFileSync(join(dir, "components.json"), JSON.stringify(payload, null, 2) + "\n");
 
-  for (const [category, names] of Object.entries(categories)) {
-    for (const name of names) {
-      lines.push(`| ${name} | ${category} | \`${library.installFor(name)}\` | [link](${library.docLink(name, category)}) |`);
+    const lines = [
+      `# ${library.library} component index`,
+      "",
+      `${total} components, pinned to commit [\`${library.commit.slice(0, 7)}\`](${library.repo}/tree/${library.commit}). License: ${library.license}.`,
+      "",
+      "Install one:",
+      "",
+      "```bash",
+      library.install,
+      "```",
+      "",
+      "| Component | Category | Install | Source |",
+      "| --- | --- | --- | --- |",
+    ];
+
+    for (const [category, names] of Object.entries(categories)) {
+      for (const name of names) {
+        lines.push(`| ${name} | ${category} | \`${library.installFor(name)}\` | [link](${library.docLink(name, category)}) |`);
+      }
+    }
+
+    lines.push("", `This index is generated from the upstream repository. No component source is hosted in this vault. See [entry.md](entry.md) for license and usage terms.`, "");
+
+    writeFileSync(join(dir, "components.md"), lines.join("\n"));
+    summary.push({ id: library.id, library: library.library, total, payload });
+    if (!quiet) {
+      console.log(`${library.library}: ${total} components`);
     }
   }
+  return { libraries: summary };
+}
 
-  lines.push(
-    "",
-    `This index is generated from the upstream repository. No component source is hosted in this vault. See [entry.md](entry.md) for license and usage terms.`,
-    ""
-  );
-
-  writeFileSync(join(dir, "components.md"), lines.join("\n"));
-  console.log(`${library.library}: ${total} components`);
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  buildUpstream();
 }

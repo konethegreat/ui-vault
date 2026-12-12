@@ -75,6 +75,83 @@ test("SpotlightGlowCardDemo respects prefers-reduced-motion and 390px mobile lay
   }
 });
 
+test("AnimatedHeroDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "AnimatedHeroDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*animate-none/);
+  assert.match(src, /reducedMotion[\s\S]*transition-none/);
+
+  for (const token of ["px-4", "py-8", "sm:px-6", "sm:py-12", "[&_h1]:text-3xl", "[&_h1]:sm:text-5xl", "[&_p]:text-base", "[&_p]:sm:text-lg"]) {
+    assert.ok(src.includes(token), `Expected AnimatedHeroDemo to include responsive class ${token}`);
+  }
+});
+
+test("ButtonDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "ButtonDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_.ui-button\]:transition-none/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_.ui-button__spinner\]:animate-none/);
+
+  for (const token of ["grid-cols-1", "gap-6", "p-4", "sm:gap-8", "sm:p-8", "md:grid-cols-2"]) {
+    assert.ok(src.includes(token), `Expected ButtonDemo to include responsive class ${token}`);
+  }
+});
+
+test("DepthZoomParallaxDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "DepthZoomParallaxDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*will-change-auto/);
+
+  for (const token of ["px-4", "pt-8", "sm:px-8", "sm:pt-16", "text-[1.75rem]", "sm:text-4xl", "pb-8", "sm:pb-12"]) {
+    assert.ok(src.includes(token), `Expected DepthZoomParallaxDemo to include responsive class ${token}`);
+  }
+});
+
+test("EditorialImageAccordionDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "EditorialImageAccordionDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_.eia__image\]:transition-none/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_.eia__tab\]:transition-none/);
+
+  for (const token of ["px-4", "py-6", "sm:px-8", "sm:py-10", "flex-col", "sm:flex-row", "max-w-full", "sm:max-w-xs"]) {
+    assert.ok(src.includes(token), `Expected EditorialImageAccordionDemo to include responsive class ${token}`);
+  }
+});
+
+test("GlassFolderCardsDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "GlassFolderCardsDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /appear=\{!reducedMotion\}/);
+  assert.match(src, /reducedMotion[\s\S]*animate-none/);
+
+  for (const token of ["px-4", "py-10", "sm:px-6", "sm:py-16", "gap-y-6", "sm:gap-y-8", "mt-8", "sm:mt-10"]) {
+    assert.ok(src.includes(token), `Expected GlassFolderCardsDemo to include responsive class ${token}`);
+  }
+});
+
+test("MascotPortfolioDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "MascotPortfolioDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*animate-none/);
+  assert.match(src, /reducedMotion[\s\S]*transition-none/);
+
+  for (const token of ["min-h-[440px]", "sm:min-h-[540px]", "overflow-hidden", "clamp(480px, 75svh, 760px)"]) {
+    assert.ok(src.includes(token), `Expected MascotPortfolioDemo to include responsive class ${token}`);
+  }
+});
+
 test("usePrefersReducedMotion subscribes to prefers-reduced-motion media query", () => {
   const src = readFileSync(join(siteRoot, "src", "hooks", "useReveal.ts"), "utf8");
   assert.match(src, /export\s+function\s+usePrefersReducedMotion\(\)/);

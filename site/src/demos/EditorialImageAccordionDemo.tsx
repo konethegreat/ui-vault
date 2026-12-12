@@ -1,4 +1,5 @@
 import { EditorialImageAccordion } from "@/vendor/EditorialImageAccordion";
+import { usePrefersReducedMotion } from "@/hooks/useReveal";
 import acrylic from "@/assets/studies/acrylic.webp";
 import arches from "@/assets/studies/arches.webp";
 import beam from "@/assets/studies/beam.webp";
@@ -49,11 +50,20 @@ const items = [
 ];
 
 export default function EditorialImageAccordionDemo() {
+  const reducedMotion = usePrefersReducedMotion();
+
   return (
-    <div className="bg-[#f8f4ec] px-4 py-8 sm:px-8 sm:py-10">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div
+      data-reduced-motion={reducedMotion ? "true" : undefined}
+      className={
+        reducedMotion
+          ? "bg-[#f8f4ec] px-4 py-6 sm:px-8 sm:py-10 [&_.eia__image]:transition-none [&_.eia__tab]:transition-none"
+          : "bg-[#f8f4ec] px-4 py-6 sm:px-8 sm:py-10"
+      }
+    >
+      <div className="mb-4 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
         <p className="label text-ink/40">Interaction · tab pattern</p>
-        <p className="max-w-xs text-left text-[11px] leading-relaxed text-ink/65 sm:text-right">
+        <p className="max-w-full text-left text-[11px] leading-relaxed text-ink/65 sm:max-w-xs sm:text-right">
           Hover with a mouse, click or tap, or use the arrow keys. One caption follows the active
           panel.
         </p>

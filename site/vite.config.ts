@@ -13,36 +13,43 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          const normalized = id.replace(/\\/g, "/");
-          if (!normalized.includes("/node_modules/")) return;
-          if (normalized.includes("/node_modules/three/build/three.core")) {
-            return "three-core";
-          }
-          if (normalized.includes("/node_modules/three/")) {
-            return "three";
-          }
-          if (
-            normalized.includes("/node_modules/react/") ||
-            normalized.includes("/node_modules/react-dom/") ||
-            normalized.includes("/node_modules/scheduler/")
-          ) {
-            return "vendor-react";
-          }
-          if (
-            normalized.includes("/node_modules/motion/") ||
-            normalized.includes("/node_modules/framer-motion/")
-          ) {
-            return "vendor-motion";
-          }
-          if (normalized.includes("/node_modules/gsap/")) {
-            return "vendor-gsap";
-          }
-          if (normalized.includes("/node_modules/lucide-react/")) {
-            return "vendor-icons";
-          }
+        codeSplitting: {
+          groups: [
+            {
+              name: "three-core",
+              test: /[/\\]node_modules[/\\]three[/\\]build[/\\]three\.core/,
+              priority: 20,
+              includeDependenciesRecursively: false,
+            },
+            {
+              name: "three",
+              test: /[/\\]node_modules[/\\]three[/\\]/,
+              priority: 10,
+              includeDependenciesRecursively: false,
+            },
+            {
+              name: "vendor-react",
+              test: /[/\\]node_modules[/\\](react|react-dom|scheduler)[/\\]/,
+              priority: 10,
+            },
+            {
+              name: "vendor-motion",
+              test: /[/\\]node_modules[/\\](motion|framer-motion)[/\\]/,
+              priority: 10,
+            },
+            {
+              name: "vendor-gsap",
+              test: /[/\\]node_modules[/\\]gsap[/\\]/,
+              priority: 10,
+            },
+            {
+              name: "vendor-icons",
+              test: /[/\\]node_modules[/\\]lucide-react[/\\]/,
+              priority: 10,
+            },
+          ],
         },
       },
     },

@@ -12,7 +12,7 @@ cd site
 npm run build
 ```
 
-`npm run check` validates entries, rebuilds the catalog artifacts and rebuilds the Worker data. `npm test` runs all `node --test` suites across `scripts/test/` (build, determinism and link audit), `worker/test/`, `bin/test/`, and `site/scripts/test/` (`sync-data`, `copy-routes`, `verify-dist`, bundle splitting, and demo reduced-motion/mobile checks). The site build runs on React 19, Vite 7, Tailwind CSS 4, Motion 15 and TypeScript 5.9, executing `sync`, `tsc --noEmit`, `vite build`, the route copy step and `verify-dist.mjs`.
+`npm run check` validates entries, rebuilds the catalog artifacts and rebuilds the Worker data. `npm test` runs all `node --test` suites across `scripts/test/` (build, determinism and link audit), `worker/test/`, `bin/test/`, and `site/scripts/test/` (`sync-data`, `copy-routes`, `verify-dist`, bundle splitting, and demo reduced-motion/mobile checks). The site build runs on React 19, Vite 8, Tailwind CSS 4, Motion 15 and TypeScript 7, executing `sync`, `tsc --noEmit`, `vite build`, the route copy step and `verify-dist.mjs`. `site/vite.config.ts` uses `build.rolldownOptions.output.codeSplitting.groups` with `includeDependenciesRecursively: false` on `three-core` and `three` so both stay under the 500 kB chunk warning threshold (`three-core` 384.54 kB / 102.55 kB gzip, `three` 385.12 kB / 93.06 kB gzip, down from 762.31 kB merged under legacy `manualChunks`).
 
 Commit generated files when they change:
 

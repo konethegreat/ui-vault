@@ -7,9 +7,12 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const siteRoot = join(here, "..", "..");
 
-test("site/vite.config.ts configures manualChunks for large vendor dependencies", () => {
+test("site/vite.config.ts configures rolldownOptions codeSplitting for large vendor dependencies", () => {
   const config = readFileSync(join(siteRoot, "vite.config.ts"), "utf8");
-  assert.match(config, /manualChunks\s*\(/);
+  assert.match(config, /rolldownOptions/);
+  assert.match(config, /codeSplitting/);
+  assert.match(config, /groups\s*:/);
+  assert.match(config, /includeDependenciesRecursively\s*:\s*false/);
   for (const chunkName of [
     "three-core",
     "three",
@@ -20,7 +23,7 @@ test("site/vite.config.ts configures manualChunks for large vendor dependencies"
   ]) {
     assert.ok(
       config.includes(`"${chunkName}"`),
-      `Expected manualChunks to define ${chunkName}`
+      `Expected codeSplitting groups to define ${chunkName}`
     );
   }
 });

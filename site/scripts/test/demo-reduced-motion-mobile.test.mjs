@@ -152,6 +152,132 @@ test("MascotPortfolioDemo respects prefers-reduced-motion and 390px mobile layou
   }
 });
 
+test("InteractiveRobotCardDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "InteractiveRobotCardDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_\.robot-card__wash\]:blur-none/);
+  assert.match(src, /reducedMotion[\s\S]*animate-none/);
+  assert.match(src, /reducedMotion[\s\S]*transition-none/);
+
+  for (const token of [
+    "overflow-hidden",
+    "[&_.robot-card__copy]:px-4",
+    "[&_.robot-card__copy]:sm:px-8",
+    "[&_.robot-card__title]:text-[2rem]",
+    "[&_.robot-card__title]:sm:text-5xl",
+    "[&_.robot-card__stage]:min-h-[260px]",
+  ]) {
+    assert.ok(src.includes(token), `Expected InteractiveRobotCardDemo to include responsive class ${token}`);
+  }
+});
+
+test("LiquidSculptureDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "LiquidSculptureDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /interactive=\{!reducedMotion\}/);
+  assert.match(src, /ambient=\{false\}/);
+  assert.match(src, /intro=\{false\}/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_\.sh-hint::before\]:animate-none/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_\.sh-canvas\]:transition-none/);
+
+  for (const token of [
+    "overflow-hidden",
+    "min-h-[460px]",
+    "sm:min-h-[600px]",
+    "[&_.sh-content]:px-4",
+    "[&_.sh-content]:sm:px-8",
+  ]) {
+    assert.ok(src.includes(token), `Expected LiquidSculptureDemo to include responsive class ${token}`);
+  }
+});
+
+test("NebulaDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "NebulaDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_\.nebula-hero__cta\]:transition-none/);
+  assert.match(src, /reducedMotion[\s\S]*animate-none/);
+
+  for (const token of [
+    "overflow-hidden",
+    "min-h-[420px]",
+    "sm:min-h-[520px]",
+    "[&_.nebula-hero__content]:px-4",
+    "[&_.nebula-hero__content]:sm:px-10",
+    "[&_.nebula-hero__title]:text-[2.25rem]",
+    "[&_.nebula-hero__title]:sm:text-6xl",
+  ]) {
+    assert.ok(src.includes(token), `Expected NebulaDemo to include responsive class ${token}`);
+  }
+});
+
+test("OrbitSceneCardDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "OrbitSceneCardDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_\.orbit-card__orb\]:blur-none/);
+  assert.match(src, /reducedMotion[\s\S]*animate-none/);
+  assert.match(src, /reducedMotion[\s\S]*transition-none/);
+
+  for (const token of [
+    "overflow-hidden",
+    "[&_.orbit-card__copy]:px-4",
+    "[&_.orbit-card__copy]:sm:px-8",
+    "[&_.orbit-card__title]:text-[2rem]",
+    "[&_.orbit-card__title]:sm:text-5xl",
+    "[&_.orbit-card__stage]:min-h-[240px]",
+  ]) {
+    assert.ok(src.includes(token), `Expected OrbitSceneCardDemo to include responsive class ${token}`);
+  }
+});
+
+test("RocketFieldHeroDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "RocketFieldHeroDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_\.rocket-field__dot\]:animate-none/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_\.rocket-field__cta\]:transition-none/);
+
+  for (const token of [
+    "overflow-hidden",
+    "min-h-[440px]",
+    "sm:min-h-[540px]",
+    "[&_.rocket-field__content]:px-4",
+    "[&_.rocket-field__content]:sm:px-10",
+    "[&_.rocket-field__title]:text-[2.25rem]",
+    "[&_.rocket-field__title]:sm:text-6xl",
+  ]) {
+    assert.ok(src.includes(token), `Expected RocketFieldHeroDemo to include responsive class ${token}`);
+  }
+});
+
+test("StationMachineDemo respects prefers-reduced-motion and 390px mobile layout", () => {
+  const src = readFileSync(join(siteRoot, "src", "demos", "StationMachineDemo.tsx"), "utf8");
+  assert.match(src, /import\s+\{[^}]*usePrefersReducedMotion[^}]*\}\s+from\s+"@\/hooks\/useReveal"/);
+  assert.match(src, /const\s+reducedMotion\s*=\s*usePrefersReducedMotion\(\)/);
+  assert.match(src, /data-reduced-motion=/);
+  assert.match(src, /reducedMotion[\s\S]*\[&_\.station-machine__button\]:transition-none/);
+  assert.match(src, /reducedMotion[\s\S]*animate-none/);
+
+  for (const token of [
+    "overflow-hidden",
+    "[&_.station-machine__hud]:p-4",
+    "[&_.station-machine__hud]:sm:p-7",
+    "[&_.station-machine__title]:text-2xl",
+    "[&_.station-machine__title]:sm:text-4xl",
+    "[&_.station-machine__controls]:gap-1.5",
+  ]) {
+    assert.ok(src.includes(token), `Expected StationMachineDemo to include responsive class ${token}`);
+  }
+});
+
 test("usePrefersReducedMotion subscribes to prefers-reduced-motion media query", () => {
   const src = readFileSync(join(siteRoot, "src", "hooks", "useReveal.ts"), "utf8");
   assert.match(src, /export\s+function\s+usePrefersReducedMotion\(\)/);

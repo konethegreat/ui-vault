@@ -41,3 +41,12 @@ Execute tasks in order. Each checkbox is sized for a single pull request on its 
 - [x] Add `node --test` unit tests in `scripts/test/` for `scripts/audit-links.mjs` covering URL extraction, `scripts/link-allowlist.txt` filtering, and inconclusive HTTP status handling.
 - [x] Extend `usePrefersReducedMotion` and 390px mobile layout support to remaining animated `site/src/demos/` wrappers (starting with `MarqueeDemo.tsx`, `ShinyTextDemo.tsx`, `PortalCarouselDemo.tsx`, and `SpotlightGlowCardDemo.tsx`) with source-level regression tests in `site/scripts/test/`.
 - [x] Run `npm run audit` and a repo-wide Law 2 dash check (no em or en dashes), and sync `README.md` and `docs/delivery.md` with any updated test or dependency details.
+
+## Phase 7: Major Upgrade Readiness, Demo Coverage, and Build Test Hardening
+
+- [ ] Update `site/tsconfig.json` to remove `baseUrl` and convert `paths` entries (`@/*`, `@vault/*`) to relative paths for TypeScript 7 compatibility, verify `npm --prefix site run build`, and evaluate upgrading `typescript` from 5.9.3.
+- [ ] Prototype and benchmark `vite` 8 (`rolldownOptions.output.codeSplitting`) in `site/vite.config.ts` so `three` and `three-core` stay under the 500 kB chunk warning threshold, either completing the upgrade or documenting the blocker in `docs/delivery.md`.
+- [ ] Add direct `node --test` unit tests in `scripts/test/` for `scripts/build-catalog.mjs`, `scripts/build-worker-data.mjs`, and `scripts/build-upstream.mjs` covering output structure, deterministic dates, and upstream index parsing.
+- [ ] Extend `usePrefersReducedMotion` and 390px mobile layout support to the remaining non-WebGL animated `site/src/demos/` wrappers (`AnimatedHeroDemo.tsx`, `ButtonDemo.tsx`, `DepthZoomParallaxDemo.tsx`, `EditorialImageAccordionDemo.tsx`, `GlassFolderCardsDemo.tsx`, `MascotPortfolioDemo.tsx`) with regression tests in `site/scripts/test/demo-reduced-motion-mobile.test.mjs`.
+- [ ] Extend `usePrefersReducedMotion` and 390px mobile layout support to the remaining WebGL and 3D `site/src/demos/` wrappers (`InteractiveRobotCardDemo.tsx`, `LiquidSculptureDemo.tsx`, `NebulaDemo.tsx`, `OrbitSceneCardDemo.tsx`, `RocketFieldHeroDemo.tsx`, `StationMachineDemo.tsx`) with regression tests in `site/scripts/test/demo-reduced-motion-mobile.test.mjs`.
+- [ ] Review Phase 7 results, run `npm run audit` and a repo-wide Law 2 dash check (no em or en dashes), and sync `README.md`, `docs/delivery.md`, and `docs/site-architecture.md` with updated tool versions, test suites, and demo coverage.

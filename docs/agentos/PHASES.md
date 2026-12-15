@@ -43,3 +43,9 @@ Done when: `site/` dependencies are updated with passing builds, `site/scripts/`
 Prepare `site/` for the major upgrades deferred in Phase 6 (`typescript` 7.0.2 and `vite` 8.4.1 with Rolldown code splitting), extend `prefers-reduced-motion` and 390px mobile layout coverage to the remaining 12 live demos in `site/src/demos/`, and add direct unit tests for the remaining build scripts in `scripts/`.
 
 Done when: `site/tsconfig.json` is compatible with TypeScript 7, the Vite 8 Rolldown chunk-splitting path is tested and documented (or upgraded with all chunks under 500 kB), all 18 live demos respect `prefers-reduced-motion` with 390px regression tests, and `build-catalog.mjs`, `build-worker-data.mjs`, and `build-upstream.mjs` have direct `node --test` coverage.
+
+## Phase 8: Maintenance
+
+Keep `site/` dependencies current, close remaining unit test gaps in `site/src/lib/` and `worker/src/index.js`, refresh pinned upstream indexes in `sources/`, and keep link hygiene, Law 2 dash checks, and docs in sync.
+
+Done when: `site/` dependencies are updated with passing builds, `site/src/lib/router.tsx` and `worker/src/index.js` rate limiting have `node --test` coverage, `sources/` upstream indexes are refreshed, and `npm run audit`, Law 2 checks, and docs match the repository state.

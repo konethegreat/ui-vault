@@ -50,3 +50,11 @@ Execute tasks in order. Each checkbox is sized for a single pull request on its 
 - [x] Extend `usePrefersReducedMotion` and 390px mobile layout support to the remaining non-WebGL animated `site/src/demos/` wrappers (`AnimatedHeroDemo.tsx`, `ButtonDemo.tsx`, `DepthZoomParallaxDemo.tsx`, `EditorialImageAccordionDemo.tsx`, `GlassFolderCardsDemo.tsx`, `MascotPortfolioDemo.tsx`) with regression tests in `site/scripts/test/demo-reduced-motion-mobile.test.mjs`.
 - [x] Extend `usePrefersReducedMotion` and 390px mobile layout support to the remaining WebGL and 3D `site/src/demos/` wrappers (`InteractiveRobotCardDemo.tsx`, `LiquidSculptureDemo.tsx`, `NebulaDemo.tsx`, `OrbitSceneCardDemo.tsx`, `RocketFieldHeroDemo.tsx`, `StationMachineDemo.tsx`) with regression tests in `site/scripts/test/demo-reduced-motion-mobile.test.mjs`.
 - [x] Review Phase 7 results, run `npm run audit` and a repo-wide Law 2 dash check (no em or en dashes), and sync `README.md`, `docs/delivery.md`, and `docs/site-architecture.md` with updated tool versions, test suites, and demo coverage.
+
+## Phase 8: Maintenance
+
+- [ ] Update `site/` dependencies (`lucide-react`, `motion`, `react`, `react-dom`, `tw-animate-css`, and semver-compatible devDependencies in `site/package-lock.json`), verifying `npm --prefix site run build` and `npm test`.
+- [ ] Add `node --test` unit tests in `site/scripts/test/` for `site/src/lib/router.tsx` and `site/src/lib/page-meta.ts` covering `ROUTES`, `route()` base-path formatting, legacy `/#demo-*` redirect resolution, and metadata completeness.
+- [ ] Add `node --test` unit tests in `worker/test/index.test.mjs` covering the in-memory IP rate limiter (120 requests per 60s window, 429 response, and 5000-entry cleanup) and cache headers.
+- [ ] Refresh pinned upstream commits and component indexes in `sources/` (`shadcn-ui`, `magic-ui`, `react-bits`) via `npm run upstream` and `npm run check`, regenerating `catalog.json` and `worker/src/data.json`.
+- [ ] Run `npm run audit`, verify a repo-wide Law 2 dash check (no em or en dashes outside the three vendored `references/` files), and sync `README.md` and `docs/delivery.md` with updated dependency versions, test counts, and upstream counts.
